@@ -14,9 +14,9 @@ namespace icons.Controllers
         ILogger<SourcesController> _logger) : BaseController
     {
         [HttpPost]
-        public async Task<IActionResult> CreateSource(int iconId, SourceInputModel model)
+        public async Task<IActionResult> CreateSource(SourceInputModel model)
         {
-            if (iconId <= 0)
+            if (model.IconId <= 0)
             {
                 return BadRequest();
             }
@@ -27,11 +27,11 @@ namespace icons.Controllers
 
                 return RedirectToAction(nameof(Icon), "Icons", new
                 {
-                    id = iconId
+                    id = model.IconId
                 });
             }
 
-            var icon = await _iconService.GetIconByIdAsync(iconId);
+            var icon = await _iconService.GetIconByIdAsync(model.IconId);
 
             if (icon == null)
             {
@@ -57,7 +57,8 @@ namespace icons.Controllers
                 {
                     Name = model.Name,
                     SourceUrl = model.SourceUrl,
-                    IconId = iconId
+                    IconId = model.IconId,
+                    UserId = iconUser.Id
                 };
 
                 await _sourceService.AddSourceAsync(source);
@@ -66,12 +67,12 @@ namespace icons.Controllers
             catch (Exception e)
             {
                 _logger.LogCritical("Възникна грешка. Провери logs");
-                TempData["Error"] = "Възникна грешка при създаването на бележка";
+                TempData["Error"] = "Възникна грешка при качването на източник";
             }
 
             return RedirectToAction(nameof(Icon), "Icons", new
             {
-                id = iconId
+                id = model.IconId
             });
         }
     }
