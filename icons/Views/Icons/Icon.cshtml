@@ -41,9 +41,14 @@
             </div>
         </div>
     </section>
+    <partial name="~/Views/Sources/_CreateSourcePartial.cshtml"
+             model="@(new SourceInputModel { IconId = Model.Id })" />
     <section>
         <partial name="~/Views/Reviews/_ReviewScriptsPartial.cshtml"/>
         <partial name="~/Views/Reviews/_ReviewsAllPartial.cshtml" model="Model.Reviews" />
+    </section>
+    <section>
+        <partial name="~/Views/Sources/_SourceScriptsPartial.cshtml"/>
     </section>
 </div>
 
