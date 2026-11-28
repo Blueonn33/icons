@@ -18,5 +18,10 @@ namespace icons.Core.ViewModels.Sources
         {
             get; set;
         } = null!;
+
+        public int IconId
+        {
+            get; set;
+        }
     }
 }
