@@ -50,7 +50,16 @@ namespace icons.Data.Common
         {
             return await context.Icons
                 .Include(i => i.Reviews)
-                .ThenInclude(i => i.User)
+                .Include(i => i.User)
+                .FirstOrDefaultAsync(i => i.Id == id);
+        }
+
+        public async Task<Icon?> GetIconWithSourcesAndReviewsByIdAsync(int id)
+        {
+            return await context.Icons
+                .Include(i => i.Reviews)
+                .Include(i => i.Sources)
+                .Include(i => i.User)
                 .FirstOrDefaultAsync(i => i.Id == id);
         }
 
