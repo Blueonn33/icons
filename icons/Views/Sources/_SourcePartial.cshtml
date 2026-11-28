@@ -1,0 +1,15 @@
+﻿@model AllSourcesViewModel
+
+<div class="dropdown-center mb-5">
+    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        източници
+    </button>
+    <ul class="dropdown-menu">
+        @foreach (var source in Model.Sources)
+        {
+            <li><a class="dropdown-item" href="@source.SourceUrl" target="_blank">@source.Name</a></li>
+        }
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Separated link</a></li>
+    </ul>
+</div>
