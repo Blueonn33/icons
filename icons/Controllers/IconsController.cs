@@ -58,6 +58,10 @@ namespace icons.Controllers
             });
             icon.Reviews.Sort = sort;
 
+            var currentUser = await _userManager.GetUserAsync(User);
+
+            ViewBag.ShowCreate = currentUser?.Id != null && currentUser.Id == icon.UserId;
+
             return View(icon);
         }
 
