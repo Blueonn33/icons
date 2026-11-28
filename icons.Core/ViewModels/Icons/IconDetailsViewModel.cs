@@ -1,4 +1,5 @@
 ﻿using icons.Core.ViewModels.Reviews;
+using icons.Core.ViewModels.Sources;
 
 namespace icons.Core.ViewModels.Icons
 {
@@ -45,6 +46,11 @@ namespace icons.Core.ViewModels.Icons
         } = null!;
 
         public ReviewsAllViewModel Reviews
+        {
+            get; set;
+        } = null!;
+
+        public AllSourcesViewModel Sources
         {
             get; set;
         } = null!;
