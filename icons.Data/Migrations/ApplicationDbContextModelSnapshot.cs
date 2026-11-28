@@ -413,6 +413,38 @@ namespace icons.Data.Migrations
                     b.ToTable("Reviews");
                 });
 
+            modelBuilder.Entity("icons.Data.Models.Source", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("IconId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("SourceUrl")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IconId");
+
+                    b.ToTable("Sources");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -532,6 +564,17 @@ namespace icons.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("icons.Data.Models.Source", b =>
+                {
+                    b.HasOne("icons.Data.Models.Icon", "Icon")
+                        .WithMany("Sources")
+                        .HasForeignKey("IconId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Icon");
+                });
+
             modelBuilder.Entity("icons.Data.Models.ApplicationUser", b =>
                 {
                     b.Navigation("Icons");
@@ -546,6 +589,8 @@ namespace icons.Data.Migrations
             modelBuilder.Entity("icons.Data.Models.Icon", b =>
                 {
                     b.Navigation("Reviews");
+
+                    b.Navigation("Sources");
                 });
 #pragma warning restore 612, 618
         }
