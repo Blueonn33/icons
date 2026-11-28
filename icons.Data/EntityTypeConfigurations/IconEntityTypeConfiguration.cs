@@ -17,6 +17,11 @@ namespace icons.Data.EntityTypeConfigurations
                 .HasForeignKey(r => r.IconId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(i => i.Sources)
+                .WithOne(s => s.Icon)
+                .HasForeignKey(s => s.IconId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             builder.Property(i => i.PublishedTime)
                 .HasDefaultValueSql("GETUTCDATE()");
         }

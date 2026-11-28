@@ -38,5 +38,10 @@
         // Message
         public const int MessageContentMinLength = 1;
         public const int MessageContentMaxLength = 500;
+
+        // Source
+        public const int SourceNameMinLength = 2;
+        public const int SourceNameMaxLength = 50;
+        public const int SourceUrlMaxLength = 2000;
     }
 }

@@ -72,5 +72,6 @@ namespace icons.Data.Models
         } = null!;
 
         public virtual ICollection<Review> Reviews { get; set; } = new HashSet<Review>();
+        public virtual ICollection<Source> Sources { get; set; } = new HashSet<Source>();
     }
 }
