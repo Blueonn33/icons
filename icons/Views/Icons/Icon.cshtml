@@ -25,6 +25,9 @@
                 <div class="text-light">
                     <p><strong class="text-info">описание: </strong>@Model.Description</p>
                 </div>
+                
+                <partial name="~/Views/Sources/_SourcePartial.cshtml" model="@Model.Sources"/>
+
                 <div class="text-light">
                     <p class="mb-0"><strong class="text-info">оценка: </strong>@($"{Model.AverageRating:F2}")</p>
                 </div>

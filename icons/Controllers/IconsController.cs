@@ -1,6 +1,7 @@
 ﻿using icons.Core.Contracts;
 using icons.Core.Services;
 using icons.Core.ViewModels.Icons;
+using icons.Core.ViewModels.Sources;
 using icons.Data.Enums;
 using icons.Data.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -12,6 +13,7 @@ namespace icons.Controllers
     public class IconsController(
         IIconService _service,
         IReviewService _reviewService,
+        ISourceService _sourceService,
         UserManager<ApplicationUser> _userManager,
         CloudinaryService _cloudinary,
         ILogger<IconsController> _logger) : BaseController
@@ -46,7 +48,14 @@ namespace icons.Controllers
                 return NotFound();
             }
 
+            var sources = await _sourceService.GetAllSourcesByIconIdAsync(id);
+
             icon.Reviews.Reviews = await _reviewService.GetAllReviewsByIconIdSortedAsync(id, sort);
+            icon.Sources.Sources = sources.Sources.Select(s => new SourceViewModel()
+            {
+                Name = s.Name,
+                SourceUrl = s.SourceUrl
+            });
             icon.Reviews.Sort = sort;
 
             return View(icon);

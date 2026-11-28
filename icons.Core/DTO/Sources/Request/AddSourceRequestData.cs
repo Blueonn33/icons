@@ -1,0 +1,15 @@
+﻿namespace icons.Core.DTO.Sources.Request
+{
+    public class AddSourceRequestData
+    {
+        public string Name
+        {
+            get; set;
+        } = null!;
+
+        public string SourceUrl
+        {
+            get; set;
+        } = null!;
+    }
+}

@@ -23,22 +23,6 @@ namespace icons.Data.Common
                 .FirstOrDefaultAsync(i => i.Id == id);
         }
 
-        public async Task<IEnumerable<Review>> GetAllReviewsByIconIdAsync(int id)
-        {
-            var icon = await _context.Icons.FindAsync(id);
-
-            if (icon == null)
-            {
-                throw new KeyNotFoundException($"Икона с ID: {id} не беше открита");
-            }
-
-            return await _context.Reviews
-                .AsNoTracking()
-                .Where(r => r.IconId == id)
-                .OrderByDescending(r => r.PublishedTime)
-                .ToListAsync();
-        }
-
         public async Task<IEnumerable<Review>> GetAllReviewsByIconIdSortedAsync(int id, EnumReviewSortOptions sort)
         {
             var icon = await _context.Icons.FindAsync(id);

@@ -2,6 +2,7 @@
 using icons.Core.ViewModels.Home;
 using icons.Core.ViewModels.Icons;
 using icons.Core.ViewModels.Reviews;
+using icons.Core.ViewModels.Sources;
 using icons.Data.Common;
 using icons.Data.Enums;
 using icons.Data.Models;
@@ -82,7 +83,7 @@ namespace icons.Core.Services
                 return null;
             }
 
-            var icon = await _repository.GetIconWithReviewsByIdAsync(id);
+            var icon = await _repository.GetIconWithSourcesAndReviewsByIdAsync(id);
 
             if (icon == null)
             {
@@ -124,12 +125,20 @@ namespace icons.Core.Services
                         Rating = r.Rating,
                         UserId = r.UserId,
                         Username = r.User.Name,
-                        UserProfilePictureUrl = r.User.ProfilePictureUrl
+                        UserProfilePictureUrl = r.User.ProfilePictureUrl!
                     }),
                     IconId = icon.Id,
                     UserId = user.Id,
                     Rank = user.Rank,
                     RankImageUrl = _userService.GetRankImage(user.Rank)
+                },
+                Sources = new AllSourcesViewModel()
+                {
+                    Sources = icon.Sources.Select(s => new SourceViewModel()
+                    {
+                        Name = s.Name,
+                        SourceUrl = s.SourceUrl
+                    })
                 }
             };
         }
