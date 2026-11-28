@@ -48,7 +48,7 @@ namespace icons.Controllers
 
             if (currentUser.Id != iconUser.Id)
             {
-                return BadRequest();
+                return Forbid();
             }
 
             try
@@ -56,7 +56,8 @@ namespace icons.Controllers
                 var source = new AddSourceRequestData()
                 {
                     Name = model.Name,
-                    SourceUrl = model.SourceUrl
+                    SourceUrl = model.SourceUrl,
+                    IconId = iconId
                 };
 
                 await _sourceService.AddSourceAsync(source);
