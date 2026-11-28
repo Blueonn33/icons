@@ -5,11 +5,28 @@
         източници
     </button>
     <ul class="dropdown-menu">
+
+        @if (!Model.Sources.Any())
+        {
+            <li class="dropdown-item">няма налични източници</li>
+        }
+
         @foreach (var source in Model.Sources)
         {
             <li><a class="dropdown-item" href="@source.SourceUrl" target="_blank">@source.Name</a></li>
         }
-        <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="#">Separated link</a></li>
+        
+        @if (ViewBag.ShowCreate)
+        {
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <a class="dropdown-item" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bookmarks-fill" viewBox="0 0 16 16">
+                        <path d="M2 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.777.416L7 13.101l-4.223 2.815A.5.5 0 0 1 2 15.5z"/>
+                        <path d="M4.268 1A2 2 0 0 1 6 0h6a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.777.416L13 13.768V2a1 1 0 0 0-1-1z"/>
+                    </svg> добави
+                </a>
+            </li>
+        }
     </ul>
 </div>
