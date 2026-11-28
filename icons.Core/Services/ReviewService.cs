@@ -17,7 +17,7 @@ namespace icons.Core.Services
     {
         public async Task AddReviewAsync(ReviewInputModel review)
         {
-            var user = await _userManager.FindByIdAsync(review.UserId);
+            var user = await _userManager.FindByIdAsync(review.UserId!);
 
             if (user == null)
             {
@@ -30,17 +30,17 @@ namespace icons.Core.Services
                 Description = review.Description,
                 Rating = review.Rating,
                 IconId = review.IconId,
-                Username = review.Username,
-                UserProfilePictureUrl = review.UserProfilePictureUrl,
-                UserId = review.UserId
+                Username = review.Username!,
+                UserProfilePictureUrl = review.UserProfilePictureUrl!,
+                UserId = review.UserId!
             };
 
             await _repository.AddAsync(newReview);
             await _repository.SaveAsync();
 
             var icon = await _iconRepository.GetIconWithReviewsByIdAsync(newReview.IconId);
-            icon.AverageRating = icon.Reviews.Any()
-                ? icon.Reviews.Average(r => (int)r.Rating)
+            icon!.AverageRating = icon.Reviews.Any()
+                ? icon.Reviews.Average(r => (int)r.Rating!)
                 : 0;
 
             await _iconRepository.SaveAsync();
@@ -58,17 +58,12 @@ namespace icons.Core.Services
 
             var review = await _repository.GetByIdAsync(id);
 
-            if (review == null)
-            {
-                return false;
-            }
-
             _repository.Delete(review);
             await _repository.SaveAsync();
 
             var icon = await _iconRepository.GetIconWithReviewsByIdAsync(review.IconId);
-            icon.AverageRating = icon.Reviews.Any()
-                ? icon.Reviews.Average(r => (int)r.Rating)
+            icon!.AverageRating = icon.Reviews.Any()
+                ? icon.Reviews.Average(r => (int)r.Rating!)
                 : 0;
 
             await _iconRepository.SaveAsync();
@@ -98,7 +93,7 @@ namespace icons.Core.Services
                 Rating = r.Rating,
                 UserId = r.UserId,
                 Username = r.User.Name,
-                UserProfilePictureUrl = r.User.ProfilePictureUrl
+                UserProfilePictureUrl = r.User.ProfilePictureUrl!
             });
         }
 
@@ -148,11 +143,6 @@ namespace icons.Core.Services
             }
 
             var updateReview = await _repository.GetByIdAsync(id);
-
-            if (updateReview == null)
-            {
-                return false;
-            }
 
             updateReview.Title = review.Title;
             updateReview.Description = review.Description;
