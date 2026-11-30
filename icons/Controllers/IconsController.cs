@@ -7,6 +7,7 @@ using icons.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using static icons.Data.Constants.ValidationConstants;
 
 namespace icons.Controllers
 {
@@ -20,16 +21,19 @@ namespace icons.Controllers
     {
         [AllowAnonymous]
         [HttpGet]
-        public async Task<IActionResult> Index(EnumIconSortOptions sort = EnumIconSortOptions.DateDesc)
+        public async Task<IActionResult> Index(int? pageNumber, EnumIconSortOptions sort = EnumIconSortOptions.DateDesc)
         {
-            var icons = await _service.GetAllIconsSortedAsync(sort);
+            int pageSize = IconPageSize;
+            int currentPage = pageNumber ?? 1;
 
-            if (icons.GetAllIcons.Any() == false)
+            var model = await _service.GetAllIconsSortedAsync(sort, currentPage, pageSize);
+
+            if (!model.GetAllIcons.Any())
             {
                 return View("NoIcons");
             }
 
-            return View(icons);
+            return View(model);
         }
 
         [AllowAnonymous]
