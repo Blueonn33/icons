@@ -6,7 +6,7 @@
 }
 
 <div class="icons-index-container">
-    <section class="container mt-5">
+    <section class="container my-5">
         <div class="row d-flex justify-content-center">
             <div class="col-4">
                 @{
@@ -23,19 +23,39 @@
         </div>
     </section>
     <section class="container mt-3">
-        <div class="row d-flex justify-content-end">
-            <div class="col-sm-4 col-md-3 col-lg-3 col-xl-2">
-                <form method="get" asp-action="Index" asp-controller="Icons">
+        <form method="get" asp-action="Index" asp-controller="Icons">
+            <div class="row d-flex justify-content-evenly">
+                <div class="col-sm-10 col-md-9 mb-3 mb-md-3">
+                    <div class="d-flex gap-3">
+                        <input asp-for="SearchTerm" class="form-control" placeholder="въведи текст ..."/>
+                        <button type="submit" class="btn btn-info">търсене</button>
+                        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+                        {
+                            <a asp-action="Index"
+                               asp-controller="Icons"
+                               asp-route-sort="@Model.Sort"
+                               class="btn btn-warning"
+                               title="Изчисти търсенето">
+                                ✕
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div class="col-4 col-sm-4 col-md-4 col-lg-3 col-xl-2">
                     <select class="form-select" asp-for="Sort"
                             asp-items="Html.GetEnumSelectList<EnumIconSortOptions>()"
                             onchange="this.form.submit()">
                     </select>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </section>
     <section class="container d-flex justify-content-around mt-5">
         <div class="row">
+            @if (!Model.GetAllIcons.Any())
+            {
+                <p>няма намерени резултати с това търсене: "@Model.SearchTerm"</p>
+            }
             @foreach (var icon in Model.GetAllIcons)
             {
                 <partial name="_IconPartial.cshtml" model="icon"/>
@@ -51,6 +71,7 @@
                         <a class="page-link" asp-action="Index" asp-controller="Icons" 
                            asp-route-pageNumber="@(Model.GetAllIcons.PageIndex - 1)" 
                            asp-route-sort="@Model.Sort"
+                           asp-route-searchTerm="@Model.SearchTerm"
                            aria-label="Previous">
                             <span aria-hidden="true">&laquo;</span>
                         </a>
@@ -61,7 +82,8 @@
                         <li class="page-item @(i == Model.GetAllIcons.PageIndex ? "active" : "")">
                             <a class="page-link" asp-action="Index" asp-controller="Icons"
                                asp-route-pageNumber="@i"
-                               asp-route-sort="@Model.Sort">@i</a>
+                               asp-route-sort="@Model.Sort"
+                               asp-route-searchTerm="@Model.SearchTerm">@i</a>
                         </li>
                     }
 
@@ -69,6 +91,7 @@
                         <a class="page-link" asp-action="Index" asp-controller="Icons"
                            asp-route-pageNumber="@(Model.GetAllIcons.PageIndex + 1)"
                            asp-route-sort="@Model.Sort"
+                           asp-route-searchTerm="@Model.SearchTerm"
                            aria-label="Next">
                             <span aria-hidden="true">&raquo;</span>
                         </a>
