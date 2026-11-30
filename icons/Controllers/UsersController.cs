@@ -13,25 +13,6 @@ namespace icons.Controllers
         IUserService _userService,
         UserManager<ApplicationUser> _userManager) : Controller
     {
-        [HttpGet]
-        public async Task<IActionResult> Index()
-        {
-            var users = await _userService.GetAllUsersAsync();
-            var nonAdmins = users.Where(u => !u.Roles.Contains(Roles.Admin));
-
-            var model = new UsersAllViewModel()
-            {
-                Users = users
-            };
-
-            if (!nonAdmins.Any())
-            {
-                return View("NoUsers");
-            }
-
-            return View(model);
-        }
-
         [AllowAnonymous]
         [HttpGet]
         public IActionResult NoContentToShow()
@@ -49,39 +30,6 @@ namespace icons.Controllers
             ViewBag.CurrentUserId = currentUser?.Id;
 
             return View(user);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> DeleteUser(string id)
-        {
-            await _userService.DeleteUserAsync(id);
-            return RedirectToAction("Index");
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> PromoteUser(string id)
-        {
-            var result = await _userService.PromoteUserAsync(id);
-
-            if (!result)
-            {
-                return BadRequest("Promotion failed.");
-            }
-
-            return RedirectToAction("Index");
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> DemoteUser(string id)
-        {
-            var result = await _userService.DemoteUserAsync(id);
-
-            if (!result)
-            {
-                return BadRequest("Demotion failed.");
-            }
-
-            return RedirectToAction("Index");
         }
     }
 }
