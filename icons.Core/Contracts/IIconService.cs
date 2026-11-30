@@ -6,7 +6,7 @@ namespace icons.Core.Contracts
 {
     public interface IIconService
     {
-        Task<IconsAllViewModel> GetAllIconsSortedAsync(EnumIconSortOptions sort, int pageIndex, int pageSize);
+        Task<IconsAllViewModel> GetAllIconsSortedAsync(EnumIconSortOptions sort, int pageIndex, int pageSize, string? searchTerm);
         Task<IEnumerable<IconUserProfileViewModel>> GetAllIconsByUserIdAsync(string userId);
         Task<Top3IconsViewModel> GetTop3IconsAsync();
         Task<IconDetailsViewModel?> GetIconByIdAsync(int id);
