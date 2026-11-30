@@ -4,7 +4,7 @@ namespace icons.Core.ViewModels.Icons
 {
     public class IconsAllViewModel
     {
-        public IEnumerable<IconViewModel> GetAllIcons { get; set; } = new List<IconViewModel>();
+        public PaginatedList<IconViewModel> GetAllIcons { get; set; } = null!;
 
         public EnumIconSortOptions Sort
         {
