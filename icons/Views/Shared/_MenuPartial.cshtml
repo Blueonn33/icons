@@ -16,7 +16,7 @@
     @if (User.IsInRole(Roles.Admin))
     {
         <li class="nav-item">
-            <a class="nav-link text-dark fs-4" asp-area="" asp-controller="Users" asp-action="Index">потребители</a>
+            <a class="nav-link text-dark fs-4" asp-area="Admin" asp-controller="Home" asp-action="Index">админ</a>
         </li>
     }
 </ul>
