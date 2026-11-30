@@ -17,12 +17,18 @@ namespace icons.Data.Common
                 .ToListAsync();
         }
 
-        public IQueryable<Icon> GetAllIconsSortedQuery(EnumIconSortOptions sort)
+        public IQueryable<Icon> GetAllIconsSortedQuery(EnumIconSortOptions sort, string? searchTerm)
         {
             var query = context.Icons
                 .Include(i => i.User)
                 .AsNoTracking()
                 .Where(i => i.User.IsDeleted == false);
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                string normalizedTerm = searchTerm.Trim().ToLower();
+                query = query.Where(q => q.Title.ToLower().Contains(normalizedTerm));
+            }
 
             return sort switch
             {
