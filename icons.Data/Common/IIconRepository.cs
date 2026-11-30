@@ -5,10 +5,11 @@ namespace icons.Data.Common
 {
     public interface IIconRepository : IRepository<Icon>
     {
-        Task<IEnumerable<Icon>> GetAllIconsSortedAsync(EnumIconSortOptions sort);
+        IQueryable<Icon> GetAllIconsSortedQuery(EnumIconSortOptions sort);
         Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId);
         Task<IEnumerable<Icon>> GetTop3IconsAsync();
         Task<Icon?> GetIconWithSourcesAndReviewsByIdAsync(int id);
         Task<Icon?> GetIconWithReviewsByIdAsync(int id);
+        Task<int> GetIconsCountAsync();
     }
 }
