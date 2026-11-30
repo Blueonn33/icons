@@ -10,7 +10,7 @@
     var user = await UserManager.GetUserAsync(User);
 
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-action="UserProfile" asp-controller="Users" asp-route-id="@user.Id">
+        <a class="nav-link text-dark" asp-area="" asp-action="UserProfile" asp-controller="Users" asp-route-id="@user.Id">
             <img class="img-fluid rounded-circle nav-profile-pic" src="@user.ProfilePictureUrl" alt="profile picture"/>
         </a>
     </li>
