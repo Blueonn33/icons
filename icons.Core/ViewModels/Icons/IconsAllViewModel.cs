@@ -10,5 +10,10 @@ namespace icons.Core.ViewModels.Icons
         {
             get; set;
         }
+
+        public string? SearchTerm
+        {
+            get; set;
+        }
     }
 }
