@@ -17,7 +17,7 @@ namespace icons.Data.Common
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Icon>> GetAllIconsSortedAsync(EnumIconSortOptions sort)
+        public IQueryable<Icon> GetAllIconsSortedQuery(EnumIconSortOptions sort)
         {
             var query = context.Icons
                 .Include(i => i.User)
@@ -26,23 +26,13 @@ namespace icons.Data.Common
 
             return sort switch
             {
-                EnumIconSortOptions.DateDesc => await query.OrderByDescending(i => i.PublishedTime)
-                    .Take(20)
-                    .ToListAsync(),
-                EnumIconSortOptions.DateAsc => await query.OrderBy(i => i.PublishedTime)
-                    .Take(20)
-                    .ToListAsync(),
-                EnumIconSortOptions.RatingDesc => await query.OrderByDescending(i => i.AverageRating)
-                    .Take(20)
-                    .ToListAsync(),
-                EnumIconSortOptions.RatingAsc => await query.OrderBy(i => i.AverageRating)
-                    .Take(20)
-                    .ToListAsync(),
-                _ => await query
+                EnumIconSortOptions.DateDesc => query.OrderByDescending(i => i.PublishedTime),
+                EnumIconSortOptions.DateAsc => query.OrderBy(i => i.PublishedTime),
+                EnumIconSortOptions.RatingDesc => query.OrderByDescending(i => i.AverageRating),
+                EnumIconSortOptions.RatingAsc => query.OrderBy(i => i.AverageRating),
+                _ => query
                     .OrderByDescending(i => i.PublishedTime)
                     .ThenBy(i => i.Title)
-                    .Take(20)
-                    .ToListAsync()
             };
         }
 
@@ -52,6 +42,11 @@ namespace icons.Data.Common
                 .Include(i => i.Reviews)
                 .Include(i => i.User)
                 .FirstOrDefaultAsync(i => i.Id == id);
+        }
+
+        public async Task<int> GetIconsCountAsync()
+        {
+            return await context.Icons.CountAsync();
         }
 
         public async Task<Icon?> GetIconWithSourcesAndReviewsByIdAsync(int id)

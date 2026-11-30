@@ -42,6 +42,41 @@
             }
         </div>
     </section>
+    <section class="container d-flex justify-content-center mt-5">
+        @if (Model.GetAllIcons.TotalPages > 1)
+        {
+            <nav aria-label="icons navigation">
+                <ul class="pagination bg-light rounded">
+                    <li class="page-item @(!Model.GetAllIcons.HasPreviousPage ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-controller="Icons" 
+                           asp-route-pageNumber="@(Model.GetAllIcons.PageIndex - 1)" 
+                           asp-route-sort="@Model.Sort"
+                           aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    
+                    @for (int i = 1; i <= Model.GetAllIcons.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.GetAllIcons.PageIndex ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-controller="Icons"
+                               asp-route-pageNumber="@i"
+                               asp-route-sort="@Model.Sort">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(!Model.GetAllIcons.HasNextPage ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-controller="Icons"
+                           asp-route-pageNumber="@(Model.GetAllIcons.PageIndex + 1)"
+                           asp-route-sort="@Model.Sort"
+                           aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </section>
     <section>
         <button id="backToTop" class="back-to-top">
             ↑

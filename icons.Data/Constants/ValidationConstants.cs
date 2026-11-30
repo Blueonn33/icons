@@ -12,7 +12,8 @@
         public const double IconAverageRangeMaxValue = 5.0;
         public const int IconUsernameMinLength = 3;
         public const int IconUsernameMaxLength = 50;
-
+        public const int IconPageSize = 6;
+        public const int IconPageNumberMin = 1;
 
         // Review
         public const int ReviewTitleMinLength = 3;

@@ -15,13 +15,11 @@ namespace icons.Core.Services
         IUserService _userService,
         UserManager<ApplicationUser> _userManager) : IIconService
     {
-        public async Task<IconsAllViewModel> GetAllIconsSortedAsync(EnumIconSortOptions sort)
+        public async Task<IconsAllViewModel> GetAllIconsSortedAsync(
+            EnumIconSortOptions sort, int pageIndex, int pageSize)
         {
-            var icons = await _repository.GetAllIconsSortedAsync(sort);
-
-            var model = new IconsAllViewModel()
-            {
-                GetAllIcons = icons.Select(i => new IconViewModel()
+            var iconsQuery = _repository.GetAllIconsSortedQuery(sort)
+                .Select(i => new IconViewModel()
                 {
                     Id = i.Id,
                     Title = i.Title,
@@ -30,10 +28,15 @@ namespace icons.Core.Services
                     UserId = i.User.Id,
                     UserProfilePictureUrl = i.User.ProfilePictureUrl,
                     Username = i.User.Name
-                })
-            };
+                });
 
-            return model;
+            var paginatedIcons = await PaginatedList<IconViewModel>.CreateAsync(iconsQuery, pageIndex, pageSize);
+
+            return new IconsAllViewModel
+            {
+                GetAllIcons = paginatedIcons,
+                Sort = sort
+            };
         }
 
         public async Task<IEnumerable<IconUserProfileViewModel>> GetAllIconsByUserIdAsync(string userId)
@@ -212,6 +215,11 @@ namespace icons.Core.Services
             await _repository.SaveAsync();
 
             return true;
+        }
+
+        public async Task<int> GetIconsCountAsync()
+        {
+            return await _repository.GetIconsCountAsync();
         }
     }
 }
