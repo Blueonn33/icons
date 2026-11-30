@@ -16,9 +16,9 @@ namespace icons.Core.Services
         UserManager<ApplicationUser> _userManager) : IIconService
     {
         public async Task<IconsAllViewModel> GetAllIconsSortedAsync(
-            EnumIconSortOptions sort, int pageIndex, int pageSize)
+            EnumIconSortOptions sort, int pageIndex, int pageSize, string? searchTerm = null)
         {
-            var iconsQuery = _repository.GetAllIconsSortedQuery(sort)
+            var iconsQuery = _repository.GetAllIconsSortedQuery(sort, searchTerm)
                 .Select(i => new IconViewModel()
                 {
                     Id = i.Id,
@@ -35,7 +35,8 @@ namespace icons.Core.Services
             return new IconsAllViewModel
             {
                 GetAllIcons = paginatedIcons,
-                Sort = sort
+                Sort = sort,
+                SearchTerm = searchTerm
             };
         }
 

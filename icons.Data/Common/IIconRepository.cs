@@ -5,7 +5,7 @@ namespace icons.Data.Common
 {
     public interface IIconRepository : IRepository<Icon>
     {
-        IQueryable<Icon> GetAllIconsSortedQuery(EnumIconSortOptions sort);
+        IQueryable<Icon> GetAllIconsSortedQuery(EnumIconSortOptions sort, string? searchTerm);
         Task<IEnumerable<Icon>> GetAllIconsByUserIdAsync(string userId);
         Task<IEnumerable<Icon>> GetTop3IconsAsync();
         Task<Icon?> GetIconWithSourcesAndReviewsByIdAsync(int id);

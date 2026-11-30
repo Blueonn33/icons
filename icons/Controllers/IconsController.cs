@@ -21,14 +21,14 @@ namespace icons.Controllers
     {
         [AllowAnonymous]
         [HttpGet]
-        public async Task<IActionResult> Index(int? pageNumber, EnumIconSortOptions sort = EnumIconSortOptions.DateDesc)
+        public async Task<IActionResult> Index(int? pageNumber, string? searchTerm, EnumIconSortOptions sort = EnumIconSortOptions.DateDesc)
         {
             int pageSize = IconPageSize;
             int currentPage = pageNumber ?? 1;
 
-            var model = await _service.GetAllIconsSortedAsync(sort, currentPage, pageSize);
+            var model = await _service.GetAllIconsSortedAsync(sort, currentPage, pageSize, searchTerm);
 
-            if (!model.GetAllIcons.Any())
+            if (!model.GetAllIcons.Any() && string.IsNullOrWhiteSpace(searchTerm))
             {
                 return View("NoIcons");
             }
