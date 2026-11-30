@@ -1,0 +1,56 @@
+﻿@using icons.Data.Constants
+@model UsersAllViewModel;
+@{
+    ViewData["Title"] = "Users";
+    ViewData["BodyClass"] = "users-index-body";
+}
+
+<div class="user-profile-container">
+    <section class="container">
+        <header class="text-light mb-5">
+            <h1>потребители</h1>
+        </header>
+        <div class="bg-white p-3 rounded-3">
+            @foreach (var user in Model.Users)
+            {
+                if (!user.Roles.Contains(Roles.Admin))
+                {
+                    <div class="user-data-row row rounded-3 align-items-center mb-3 p-1">
+                        <div class="col-sm-12 col-md-2 d-flex justify-content-center justify-content-sm-center justify-content-md-start">
+                            <img src="@user.ProfilePictureUrl" class="img-fluid rounded-circle users-profile-img" />
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3 fs-5 d-flex justify-content-center">
+                            <p class="mb-0">@user.Name - @String.Join(", ",@user.Roles)</p>
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-3 d-flex justify-content-center">
+                            <p class="mb-0">@user.Email</p>
+                        </div>
+                        <div class="col-sm-12 col-lg-4 gy-3 gy-sm-3">
+                            <div class="row mb-3">
+                                <div class="col d-flex gap-3 justify-content-center">
+                                    <a class="btn btn-info" asp-area="" asp-action="UserProfile" asp-controller="Users" asp-route-id="@user.Id">преглед</a>
+                                    <form asp-area="Admin" asp-action="DeleteUser" asp-controller="Home" asp-route-id="@user.Id" method="post">
+                                        <button class="btn btn-danger" onclick="return confirm('наистина ли? 🤨');">изтрий</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <div class="col d-flex gap-3 justify-content-center">
+                                    <form asp-area="Admin" asp-action="PromoteUser" asp-controller="Home" asp-route-id="@user.Id" method="post">
+                                            <button class="btn btn-sm btn-outline-info bg-white" onclick="return confirm('наистина ли? 🤨');">повиши</button>
+                                    </form>
+                                    <form asp-area="Admin" asp-action="DemoteUser" asp-controller="Home" asp-route-id="@user.Id" method="post">
+                                        <button class="btn btn-sm btn-outline-danger bg-white" onclick="return confirm('наистина ли? 🤨');">понижи</button>
+                                    </form>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <hr class="user-hr"/>
+                }
+            }
+        </div>
+    </section>
+</div>
