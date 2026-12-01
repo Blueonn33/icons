@@ -63,8 +63,8 @@ body {
 .mikasa-theme {
     background: conic-gradient(from 0deg, #c80530, #931625 40%, #000000 100%);
 }
-.nel-theme {
-    background: conic-gradient(from 0deg, #7b877a, #154e53 57%, #f1e8e4 100%);
+.noelle-theme {
+    background: conic-gradient(from 0deg, #fff, #a394b9 50%, #17151c 100%)
 }
 .login-offset {
     text-underline-offset: 8px;
