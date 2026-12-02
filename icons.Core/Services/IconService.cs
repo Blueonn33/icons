@@ -26,7 +26,7 @@ namespace icons.Core.Services
                     ImageUrl = i.ImageUrl,
                     AverageRating = i.AverageRating,
                     UserId = i.User.Id,
-                    UserProfilePictureUrl = i.User.ProfilePictureUrl,
+                    UserProfilePictureUrl = i.User.ProfilePictureUrl!,
                     Username = i.User.Name
                 });
 
