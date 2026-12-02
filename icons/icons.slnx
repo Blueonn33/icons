@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/Documentation/">
     <File Path="../README.md" />
+    <File Path="TestingRequirements.md" />
   </Folder>
   <Project Path="../icons.Core/icons.Core.csproj" />
   <Project Path="../icons.Data/icons.Data.csproj" />
+  <Project Path="../icons.Tests/icons.Tests.csproj" Id="8341c771-ecfb-4005-8de2-934b58f32427" />
   <Project Path="icons.csproj" />
 </Solution>
