@@ -5,6 +5,7 @@ using icons.Data.Common;
 using icons.Data.Enums;
 using icons.Data.Models;
 using Microsoft.AspNetCore.Identity;
+using MockQueryable;
 using Moq;
 
 namespace icons.Tests.Services
@@ -44,8 +45,13 @@ namespace icons.Tests.Services
                     Reviews = new List<Review>(),
                     Sources = new List<Source>(),
                     Title = "Nozel Silva",
-                    User = new ApplicationUser { Id = "user-1", Name = "testuser", UserName = "testuser" },
-                    UserId = "user-1"
+                    User = new ApplicationUser
+                    {
+                        Id = "user-1", Name = "testuser", UserName = "testuser", ProfilePictureUrl = "url"
+                    },
+                    UserId = "user-1",
+                    Username = "testuser",
+                    UserProfilePictureUrl = "url"
                 },
                 new Icon
                 {
@@ -66,10 +72,7 @@ namespace icons.Tests.Services
                             Rating = EnumReviewRating.VeryGood,
                             User = new ApplicationUser
                             {
-                                Id = "user-2",
-                                Name = "seconduser",
-                                UserName = "seconduser",
-                                ProfilePictureUrl = "https://example.com/avatar.jpg"
+                                Id = "user-2", Name = "seconduser", UserName = "seconduser", ProfilePictureUrl = "url"
                             },
                             UserId = "user-2",
                             Title = "Заглавие",
@@ -87,9 +90,31 @@ namespace icons.Tests.Services
                         }
                     },
                     Title = "Noelle Silva",
-                    User = new ApplicationUser { Id = "user-2", Name = "seconduser", UserName = "seconduser" },
+                    User = new ApplicationUser
+                    {
+                        Id = "user-2", Name = "seconduser", UserName = "seconduser", ProfilePictureUrl = "url"
+                    },
                     UserId = "user-2"
-                }
+                },
+                new Icon
+                {
+                    Id = 3,
+                    AverageRating = 5,
+                    Description = "Отлична икона",
+                    ImageUrl =
+                        "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.CWqpTEpbBrj0mQA5pjTXYgHaFC%3Fr%3D0%26pid%3DApi&f=1&ipt=875763583ad0eb3b11754b9d238fbcb744a9095f7cf9cf525444244bbef0db92&ipo=images",
+                    PublishedTime = new DateTime(2026, 5, 5),
+                    Reviews = new List<Review>(),
+                    Sources = new List<Source>(),
+                    Title = "Silva",
+                    User = new ApplicationUser
+                    {
+                        Id = "user-3", Name = "testuser1", UserName = "testuser1", ProfilePictureUrl = "url"
+                    },
+                    UserId = "user-3",
+                    Username = "testuser1",
+                    UserProfilePictureUrl = "url"
+                },
             ];
         }
 
@@ -475,8 +500,215 @@ namespace icons.Tests.Services
             _mockUserManager.Verify(u => u.FindByIdAsync(icon.UserId), Times.Once);
         }
 
-        
-        // GetTop3IconsAsync
 
+        // GetTop3IconsAsync
+        [Test]
+        public async Task GetTop3IconsAsync_WhenThereAreNoIcons_ReturnsEmptyList()
+        {
+            // Arrange
+            _mockRepository
+                .Setup(r => r.GetTop3IconsAsync())
+                .ReturnsAsync(new List<Icon>());
+
+            // Act
+            var icons = await _iconService.GetTop3IconsAsync();
+
+            // Assert
+            Assert.That(icons, Is.Not.Null);
+            Assert.That(icons.Top3Icons, Is.Empty);
+            _mockRepository.Verify(r => r.GetTop3IconsAsync(), Times.Once);
+        }
+
+        [Test]
+        public async Task GetTop3IconsAsync_WhenIconsExist_ReturnsMappedIcons()
+        {
+            // Arrange
+            var sampleIcons = CreateSampleIcons();
+
+            _mockRepository
+                .Setup(r => r.GetTop3IconsAsync())
+                .ReturnsAsync(sampleIcons);
+
+            // Act
+            var model = await _iconService.GetTop3IconsAsync();
+
+            // Assert
+            Assert.That(model, Is.Not.Null);
+            Assert.That(model.Top3Icons, Is.Not.Empty);
+            Assert.That(model.Top3Icons.Count(), Is.EqualTo(sampleIcons.Count));
+
+            var firstActual = model.Top3Icons.First();
+            var firstExpected = sampleIcons.First();
+            Assert.That(firstActual.Id, Is.EqualTo(firstExpected.Id));
+            Assert.That(firstActual.Title, Is.EqualTo(firstExpected.Title));
+            Assert.That(firstActual.Username, Is.EqualTo(firstExpected.User.Name));
+            Assert.That(firstActual.UserId, Is.EqualTo(firstExpected.User.Id));
+
+            _mockRepository.Verify(r => r.GetTop3IconsAsync(), Times.Once);
+        }
+
+
+        // GetAllIconsByUserIdAsync
+        [Test]
+        public async Task GetAllIconsByUserIdAsync_WhenUserDoesNotExist_ThrowsKeyNotFoundException()
+        {
+            // Arrange
+            var user = new ApplicationUser
+            {
+                Id = "user-3",
+                Name = "testuser1",
+                UserName = "testuser1",
+                ProfilePictureUrl = "url"
+            };
+
+            var expectedMessage = "Потребителят не е открит";
+
+            _mockUserManager
+                .Setup(r => r.FindByIdAsync(user.Id))
+                .ReturnsAsync((ApplicationUser?)null);
+
+            // Act & Assert
+            var ex = Assert.ThrowsAsync<KeyNotFoundException>(async () => await _iconService.GetAllIconsByUserIdAsync(user.Id));
+            Assert.That(ex.Message, Is.EqualTo(expectedMessage));
+            _mockRepository.Verify(r => r.GetAllIconsByUserIdAsync(user.Id), Times.Never);
+        }
+
+        [Test]
+        public async Task GetAllIconsByUserIdAsync_WhenUserExistsButHasNoIcons_ReturnsEmptyList()
+        {
+            // Arrange
+            var user = new ApplicationUser
+            {
+                Id = "user-3",
+                Name = "testuser1",
+                UserName = "testuser1",
+                ProfilePictureUrl = "url",
+                Icons = new List<Icon>()
+            };
+
+            _mockRepository
+                .Setup(r => r.GetAllIconsByUserIdAsync(user.Id))
+                .ReturnsAsync(new List<Icon>());
+
+            _mockUserManager
+                .Setup(r => r.FindByIdAsync(user.Id))
+                .ReturnsAsync(user);
+
+            // Act
+            var icons = await _iconService.GetAllIconsByUserIdAsync(user.Id);
+
+            // Assert
+            Assert.That(icons, Is.Empty);
+            _mockRepository.Verify(r => r.GetAllIconsByUserIdAsync(user.Id), Times.Once);
+        }
+
+        [Test]
+        public async Task GetAllIconsByUserIdAsync_WhenUserExistsAndHasIcons_ReturnsIcons()
+        {
+            // Arrange
+            var user = new ApplicationUser
+            {
+                Id = "user-3",
+                Name = "testuser1",
+                UserName = "testuser1",
+                ProfilePictureUrl = "url",
+                Icons = CreateSampleIcons()
+            };
+
+            _mockRepository
+                .Setup(r => r.GetAllIconsByUserIdAsync(user.Id))
+                .ReturnsAsync(user.Icons);
+
+            _mockUserManager
+                .Setup(r => r.FindByIdAsync(user.Id))
+                .ReturnsAsync(user);
+
+            // Act
+            var icons = await _iconService.GetAllIconsByUserIdAsync(user.Id);
+
+            // Assert
+            Assert.That(icons.Count(), Is.EqualTo(user.Icons.Count));
+            _mockRepository.Verify(r => r.GetAllIconsByUserIdAsync(user.Id), Times.Once);
+
+            var actualFirst = icons.First();
+            var expectedFirst = user.Icons.First();
+
+            Assert.That(actualFirst.Id, Is.EqualTo(expectedFirst.Id));
+            Assert.That(actualFirst.Title, Is.EqualTo(expectedFirst.Title));
+            Assert.That(actualFirst.ImageUrl, Is.EqualTo(expectedFirst.ImageUrl));
+            Assert.That(actualFirst.UserId, Is.EqualTo(expectedFirst.UserId));
+        }
+
+
+        // GetAllIconsSortedAsync
+        [Test]
+        public async Task GetAllIconsSortedAsync_WhenThereAreNoIcons_ReturnsEmptyList()
+        {
+            // Arrange
+            var mockQueryable = new List<Icon>().BuildMock();
+            var sort = EnumIconSortOptions.DateAsc;
+            var searchTerm = string.Empty;
+
+            _mockRepository
+                .Setup(r => r.GetAllIconsSortedQuery(sort, searchTerm))
+                .Returns(mockQueryable);
+
+            // Act
+            var icons = await _iconService.GetAllIconsSortedAsync(sort, 1, 1, searchTerm);
+
+            // Assert
+            Assert.That(icons, Is.Not.Null);
+            Assert.That(icons.GetAllIcons, Is.Empty);
+            Assert.That(icons.Sort, Is.EqualTo(sort));
+            Assert.That(icons.SearchTerm, Is.EqualTo(searchTerm));
+            _mockRepository.Verify(r => r.GetAllIconsSortedQuery(sort, searchTerm), Times.Once);
+        }
+
+        [Test]
+        public async Task GetAllIconsSortedAsync_WhenThereAreIconsButNoSearchTerm_ReturnsAllMappedIcons()
+        {
+            // Arrange
+            var sampleIcons = CreateSampleIcons();
+            var mockQueryable = sampleIcons.BuildMock();
+            var sort = EnumIconSortOptions.DateAsc;
+
+            _mockRepository
+                .Setup(r => r.GetAllIconsSortedQuery(sort, null))
+                    .Returns(mockQueryable);
+
+            // Act
+            var icons = await _iconService.GetAllIconsSortedAsync(sort, 1, 10, null);
+
+            // Assert
+            Assert.That(icons, Is.Not.Null);
+            Assert.That(icons.GetAllIcons.Count, Is.EqualTo(sampleIcons.Count));
+            Assert.That(icons.Sort, Is.EqualTo(sort));
+            Assert.That(icons.SearchTerm, Is.Null);
+            _mockRepository.Verify(r => r.GetAllIconsSortedQuery(sort, null), Times.Once);
+        }
+
+        [Test]
+        public async Task GetAllIconsSortedAsync_WhenThereAreIconsAndSearchTerm_ReturnsAllMappedIcons()
+        {
+            // Arrange
+            var sampleIcons = CreateSampleIcons();
+            var mockQueryable = sampleIcons.BuildMock();
+            var sort = EnumIconSortOptions.DateAsc;
+            var searchTerm = "Silva";
+
+            _mockRepository
+                .Setup(r => r.GetAllIconsSortedQuery(sort, searchTerm))
+                .Returns(mockQueryable);
+
+            // Act
+            var icons = await _iconService.GetAllIconsSortedAsync(sort, 1, 10, searchTerm);
+
+            // Assert
+            Assert.That(icons, Is.Not.Null);
+            Assert.That(icons.GetAllIcons.Count, Is.EqualTo(sampleIcons.Count));
+            Assert.That(icons.Sort, Is.EqualTo(sort));
+            Assert.That(icons.SearchTerm, Is.EqualTo(searchTerm));
+            _mockRepository.Verify(r => r.GetAllIconsSortedQuery(sort, searchTerm), Times.Once);
+        }
     }
 }
