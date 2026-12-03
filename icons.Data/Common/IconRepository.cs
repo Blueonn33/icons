@@ -52,7 +52,9 @@ namespace icons.Data.Common
 
         public async Task<int> GetIconsCountAsync()
         {
-            return await context.Icons.CountAsync();
+            return await context.Icons
+                .Where(i => i.User.IsDeleted == false)
+                .CountAsync();
         }
 
         public async Task<Icon?> GetIconWithSourcesAndReviewsByIdAsync(int id)
