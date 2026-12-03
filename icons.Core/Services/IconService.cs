@@ -153,7 +153,7 @@ namespace icons.Core.Services
 
             if (user == null)
             {
-                throw new KeyNotFoundException($"Потребителят не е открит");
+                throw new KeyNotFoundException("Потребителят не е открит");
             }
 
             var newIcon = new Icon
