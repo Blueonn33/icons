@@ -333,8 +333,297 @@ namespace icons.Tests.Repositories
             Assert.That(result[1].Id, Is.EqualTo(22));
         }
 
+
         // GetIconWithSourcesAndReviewsByIdAsync
+        [Test]
+        [TestCase(-1)]
+        [TestCase(0)]
+        [TestCase(1717)]
+        public async Task GetIconWithSourcesAndReviewsByIdAsync_WhenIconIdIsInvalid_ReturnsNull(int id)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+            _context.ChangeTracker.Clear();
+
+            // Act
+            var icon = await _repository.GetIconWithSourcesAndReviewsByIdAsync(id);
+
+            // Assert
+            Assert.That(icon, Is.Null);
+        }
+
+        [Test]
+        [TestCase(2)]
+        public async Task GetIconWithSourcesAndReviewsByIdAsync_WhenIconIdIsValidButHasNoReviewsNorSources_ReturnsIconWithEmptyReviewsAndSources(int id)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+            _context.ChangeTracker.Clear();
+
+            // Act
+            var icon = await _repository.GetIconWithSourcesAndReviewsByIdAsync(id);
+
+            // Assert
+            Assert.That(icon, Is.Not.Null);
+            Assert.That(icon.User, Is.Not.Null);
+            Assert.That(icon.Reviews, Is.Empty);
+            Assert.That(icon.Sources, Is.Empty);
+        }
+
+        [Test]
+        [TestCase(1)]
+        public async Task GetIconWithSourcesAndReviewsByIdAsync_WhenIconIdIsValid_ReturnsIconWithCollections(int id)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+            _context.ChangeTracker.Clear();
+
+            // Act
+            var icon = await _repository.GetIconWithSourcesAndReviewsByIdAsync(id);
+
+            // Assert
+            Assert.That(icon, Is.Not.Null);
+            Assert.That(icon.User, Is.Not.Null);
+            Assert.That(icon.Reviews, Is.Not.Empty);
+            Assert.That(icon.Sources, Is.Not.Empty);
+            Assert.That(icon.Sources.First().Name, Is.EqualTo("Wiki"));
+            Assert.That(icon.Reviews.First().Title, Is.EqualTo("Ревю 1"));
+        }
+
+
         // GetAllIconsSortedQuery
+        [Test]
+        public async Task GetAllIconsSortedQuery_WhenDatabaseIsEmpty_ReturnsEmptyCollection()
+        {
+            // Act
+            var icons = await _repository
+                .GetAllIconsSortedQuery(EnumIconSortOptions.DateDesc, null)
+                .ToListAsync();
+
+            // Assert
+            Assert.That(icons, Is.Empty);
+        }
+
+        [Test]
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("   ")]
+        public async Task GetAllIconsSortedQuery_WhenSearchTermIsNullOrWhitespace_ReturnsAllActiveIcons(string? searchTerm)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+
+            // Act
+            var icons = await _repository
+                .GetAllIconsSortedQuery(EnumIconSortOptions.DateDesc, searchTerm)
+                .ToListAsync();
+
+            // Assert
+            Assert.That(icons, Is.Not.Empty);
+            Assert.That(icons.Count, Is.EqualTo(3));
+            Assert.That(icons.Any(i => i.Id == 4), Is.False);
+            Assert.That(icons.All(i => i.User != null), Is.True);
+        }
+
+        [Test]
+        [TestCase("silva")]
+        [TestCase("SILVA")]
+        [TestCase("  SiLvA  ")]
+        public async Task GetAllIconsSortedQuery_WhenSearchTermMatchesActiveIcons_ReturnsFilteredIcons(string searchTerm)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+
+            // Act
+            var icons = await _repository
+                .GetAllIconsSortedQuery(EnumIconSortOptions.DateDesc, searchTerm)
+                .ToListAsync();
+
+            // Assert
+            Assert.That(icons, Is.Not.Empty);
+            Assert.That(icons.Count, Is.EqualTo(2));
+            Assert.That(icons.All(i => i.Title.Contains("Silva")), Is.True);
+        }
+
+        [Test]
+        [TestCase("NonExistentTitle")]
+        [TestCase("Yami")]
+        public async Task GetAllIconsSortedQuery_WhenSearchTermHasNoActiveMatches_ReturnsEmptyCollection(string searchTerm)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+
+            // Act
+            var icons = await _repository
+                .GetAllIconsSortedQuery(EnumIconSortOptions.DateDesc, searchTerm)
+                .ToListAsync();
+
+            // Assert
+            Assert.That(icons, Is.Empty);
+        }
+
+        [Test]
+        [TestCase(EnumIconSortOptions.DateDesc, new[] { 2, 1, 3 })]
+        [TestCase(EnumIconSortOptions.DateAsc, new[] { 3, 1, 2 })]
+        [TestCase(EnumIconSortOptions.RatingDesc, new[] { 2, 1, 3 })]
+        [TestCase(EnumIconSortOptions.RatingAsc, new[] { 3, 1, 2 })]
+        public async Task GetAllIconsSortedQuery_WhenValidSortOptionIsProvided_ReturnsIconsInExpectedOrder(
+            EnumIconSortOptions sortOption,
+            int[] expectedIds)
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+
+            // Act
+            var icons = await _repository
+                .GetAllIconsSortedQuery(sortOption, null)
+                .ToListAsync();
+
+            // Assert
+            Assert.That(icons.Select(i => i.Id).ToArray(), Is.EqualTo(expectedIds));
+        }
+
+        [Test]
+        public async Task GetAllIconsSortedQuery_WhenDefaultSortOptionIsUsedWithSamePublishedTime_ReturnsOrderedByDateDescThenTitleAsc()
+        {
+            // Arrange
+            var activeUser = new ApplicationUser
+            {
+                Id = "user-sort",
+                Name = "SortUser",
+                UserName = "sort@test.com",
+                ProfilePictureUrl = "url",
+                IsDeleted = false
+            };
+
+            await _context.Users.AddAsync(activeUser);
+
+            var sameDate = new DateTime(2026, 8, 10);
+            var olderDate = new DateTime(2026, 7, 10);
+
+            var iconsList = new List<Icon>
+            {
+                new Icon
+                {
+                    Id = 10,
+                    Title = "B-Icon",
+                    Description = "Description",
+                    ImageUrl = "url",
+                    PublishedTime = sameDate,
+                    UserId = activeUser.Id,
+                    User = activeUser,
+                    Username = activeUser.Name,
+                    UserProfilePictureUrl = activeUser.ProfilePictureUrl
+                },
+                new Icon
+                {
+                    Id = 11,
+                    Title = "A-Icon",
+                    Description = "Description",
+                    ImageUrl = "url",
+                    PublishedTime = sameDate,
+                    UserId = activeUser.Id,
+                    User = activeUser,
+                    Username = activeUser.Name,
+                    UserProfilePictureUrl = activeUser.ProfilePictureUrl
+                },
+                new Icon
+                {
+                    Id = 12,
+                    Title = "A-OlderIcon",
+                    Description = "Description",
+                    ImageUrl = "url",
+                    PublishedTime = olderDate,
+                    UserId = activeUser.Id,
+                    User = activeUser,
+                    Username = activeUser.Name,
+                    UserProfilePictureUrl = activeUser.ProfilePictureUrl
+                }
+            };
+
+            await _context.Icons.AddRangeAsync(iconsList);
+            await _context.SaveChangesAsync();
+
+            var invalidSortOption = (EnumIconSortOptions)17;
+
+            // Act
+            var icons = await _repository
+                .GetAllIconsSortedQuery(invalidSortOption, null)
+                .ToListAsync();
+
+            // Assert
+            Assert.That(icons.Count, Is.EqualTo(3));
+            Assert.That(icons[0].Id, Is.EqualTo(11));
+            Assert.That(icons[1].Id, Is.EqualTo(10));
+            Assert.That(icons[2].Id, Is.EqualTo(12));
+        }
+
+
         // GetTop3IconsAsync
+        [Test]
+        public async Task GetTop3IconsAsync_WhenThereAreNoIcons_ReturnsEmptyCollection()
+        {
+            // Act
+            var icons = await _repository.GetTop3IconsAsync();
+
+            // Assert
+            Assert.That(icons, Is.Empty);
+        }
+
+        [Test]
+        public async Task GetTop3IconsAsync_WhenThereAreIcons_ReturnsTop3ActiveIconsOrderedByRatingDesc()
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+            _context.ChangeTracker.Clear();
+
+            // Act
+            var icons = await _repository.GetTop3IconsAsync();
+            var result = icons.ToList();
+
+            // Assert
+            Assert.That(result, Is.Not.Empty);
+            Assert.That(result.Count, Is.EqualTo(3));
+            Assert.That(result[0].Id, Is.EqualTo(2));
+            Assert.That(result[1].Id, Is.EqualTo(1));
+            Assert.That(result[2].Id, Is.EqualTo(3));
+            Assert.That(result.Any(i => i.Id == 4), Is.False);
+            Assert.That(result.All(i => i.User != null), Is.True);
+        }
+
+        [Test]
+        public async Task GetTop3IconsAsync_WhenThereAreMoreThan3ActiveIcons_ReturnsOnlyTop3()
+        {
+            // Arrange
+            await SeedDatabaseAsync();
+
+            var activeUser = await _context.Users.FirstAsync(u => u.Id == "user-1");
+
+            var fourthIcon = new Icon
+            {
+                Id = 5,
+                Title = "Magna Swing",
+                Description = "Описание 5",
+                ImageUrl = "img5",
+                AverageRating = 2.0,
+                PublishedTime = new DateTime(2026, 3, 1),
+                UserId = activeUser.Id,
+                User = activeUser,
+                Username = activeUser.Name,
+                UserProfilePictureUrl = activeUser.ProfilePictureUrl
+            };
+
+            await _context.Icons.AddAsync(fourthIcon);
+            await _context.SaveChangesAsync();
+            _context.ChangeTracker.Clear();
+
+            // Act
+            var icons = await _repository.GetTop3IconsAsync();
+            var result = icons.ToList();
+
+            // Assert
+            Assert.That(result.Count, Is.EqualTo(3));
+            Assert.That(result.Any(i => i.Id == 5), Is.False);
+        }
     }
 }
