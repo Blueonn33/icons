@@ -82,6 +82,9 @@ namespace icons
                 UserSeeder.SeedUsersAsync(services).GetAwaiter().GetResult();
                 IconSeeder.SeedIconsAsync(services).GetAwaiter().GetResult();
                 ReviewSeeder.SeedReviewsAsync(services).GetAwaiter().GetResult();
+                SourceSeeder.SeedSourcesAsync(services).GetAwaiter().GetResult();
+                NoteSeeder.SeedNotesAsync(services).GetAwaiter().GetResult();
+                MessageSeeder.SeedMessagesAsync(services).GetAwaiter().GetResult();
             }
 
             app.UseHttpsRedirection();
