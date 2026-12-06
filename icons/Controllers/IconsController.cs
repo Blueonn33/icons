@@ -1,5 +1,4 @@
 ﻿using icons.Core.Contracts;
-using icons.Core.Services;
 using icons.Core.ViewModels.Icons;
 using icons.Core.ViewModels.Sources;
 using icons.Data.Enums;
@@ -16,7 +15,7 @@ namespace icons.Controllers
         IReviewService _reviewService,
         ISourceService _sourceService,
         UserManager<ApplicationUser> _userManager,
-        CloudinaryService _cloudinary,
+        ICloudinaryService _cloudinary,
         ILogger<IconsController> _logger) : BaseController
     {
         [AllowAnonymous]
