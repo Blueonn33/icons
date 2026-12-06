@@ -145,7 +145,7 @@ Update-Database
 
 Ако си изпълнил успешно всичките стъпки, ще видиш това:
 
-<img width="2559" height="1354" alt="image" src="https://github.com/user-attachments/assets/b485c207-fd5f-44b1-b6a8-667af17d34df" />
+<img width="2559" height="1354" alt="home-1" src="https://github.com/user-attachments/assets/c260035f-a566-46df-8fd6-02732f96e67f" />
 
 А сега, ако си отвориш СУБД (Системата за управление на бази данни), в нашия случай Microsoft SQL Server, и в нея изпълниш заявка за извличане на всички потребители:
 
@@ -154,7 +154,7 @@ SELECT *
 FROM AspNetUsers
 ```
 
-Ще видиш, че вече има 3 създадени записа.
+Ще видиш, че вече има 6 създадени записа.
 
 ---
 
@@ -168,9 +168,9 @@ FROM AspNetUsers
 
 ## 🫱🏻‍🫲🏻 Релационни диаграми
 
-<img width="437" height="auto" alt="db diagram" src="https://github.com/user-attachments/assets/64c8dd8b-e1de-4a0a-ba43-0f8a4c7d9da8" />
-<img width="3120" height="1418" alt="er diagram" src="https://github.com/user-attachments/assets/233f5e7e-a2e3-4871-b011-8f1b389ff670" />
-<img width="7122" height="6608" alt="diagram" src="https://github.com/user-attachments/assets/0f648a4f-d747-40b7-832a-cae8cbfb4922" />
+<img width="1463" height="768" alt="sql-relational-diagram" src="https://github.com/user-attachments/assets/5e4e1eff-e560-40e4-9eb4-888591cbd302" />
+<img width="3116" height="2250" alt="figma-relational-diagram" src="https://github.com/user-attachments/assets/146d0761-51cf-422e-bbd6-be04dc467db3" />
+[![Architecture diagram of blueonn33/icons](https://gitdiagram.com/blueonn33/icons/diagram.png)](https://gitdiagram.com/blueonn33/icons?utm_source=readme&utm_medium=picture)
 
 ---
 
