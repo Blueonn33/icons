@@ -2,7 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 
-using icons.Core.Services;
+using icons.Core.Contracts;
 using icons.Data.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -15,12 +15,12 @@ public class IndexModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
-    private readonly CloudinaryService _cloudinary;
+    private readonly ICloudinaryService _cloudinary;
 
     public IndexModel(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
-        CloudinaryService cloudinary)
+        ICloudinaryService cloudinary)
     {
         _userManager = userManager;
         _signInManager = signInManager;

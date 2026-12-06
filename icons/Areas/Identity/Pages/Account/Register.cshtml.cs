@@ -1,7 +1,7 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using icons.Core.Services;
+using icons.Core.Contracts;
 using icons.Data.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -24,7 +24,7 @@ public class RegisterModel : PageModel
     private readonly IUserEmailStore<ApplicationUser> _emailStore;
     private readonly ILogger<RegisterModel> _logger;
     private readonly IEmailSender _emailSender;
-    private readonly CloudinaryService _cloudinary;
+    private readonly ICloudinaryService _cloudinary;
 
     public RegisterModel(
         UserManager<ApplicationUser> userManager,
@@ -32,7 +32,7 @@ public class RegisterModel : PageModel
         SignInManager<ApplicationUser> signInManager,
         ILogger<RegisterModel> logger,
         IEmailSender emailSender,
-        CloudinaryService cloudinary)
+        ICloudinaryService cloudinary)
     {
         _userManager = userManager;
         _userStore = userStore;

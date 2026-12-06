@@ -9,6 +9,7 @@ namespace icons.Controllers
     public class HomeController(IIconService _service) : BaseController
     {
         [AllowAnonymous]
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             if (IsUserAuthenticated)
