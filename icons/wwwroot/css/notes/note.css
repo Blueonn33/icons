@@ -24,12 +24,12 @@
 .note-body {
     background-color: #443C68;
     border-radius: 10px;
-    word-break: break-all;
     width: 200px;
     height: 200px;
     border: 2px solid #A99BCB;
     padding: 10px;
     box-sizing: content-box;
+    word-break: break-word;
 }
 .notes-container {
     margin-bottom: 250px;

@@ -105,6 +105,7 @@ namespace icons.Tests.Seeding
                     "https://example.com/avatar.png",
                     100,
                     EnumUserElixirRank.Admin,
+                    new DateTime(2026, 7, 1),
                     Roles.User));
 
             Assert.That(ex!.Message, Does.Contain(email));
