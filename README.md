@@ -182,7 +182,7 @@ FROM AspNetUsers
   - `Имейл`
   - `Парола`
   - `Потвърждаване на паролата`
-  - <img width="2559" height="1354" alt="register" src="https://github.com/user-attachments/assets/a4c030fd-9be1-4276-bdf4-627eae2af2fe" />
+  - <img width="2559" height="1353" alt="register" src="https://github.com/user-attachments/assets/826ae1a8-fe96-49d3-8cbe-a90b614410e2" />
 
 - `Вход` - след успешна регистрация, потребителят може да влезе в профила си, като въведе имейл и парола.
   - За да използваш admin профила, въведи следните данни:
