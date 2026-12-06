@@ -500,6 +500,45 @@ namespace icons.Tests.Services
             _mockUserManager.Verify(u => u.FindByIdAsync(icon.UserId), Times.Once);
         }
 
+        [Test]
+        public async Task GetIconByIdAsync_WhenIconHasSources_MapsSourcesCorrectly()
+        {
+            // Arrange
+            var icon = CreateSampleIcons()[1];
+            var expectedSource = icon.Sources.First();
+
+            var user = new ApplicationUser
+            {
+                Id = icon.UserId,
+                Name = "test-user",
+                ProfilePictureUrl = "url"
+            };
+
+            _mockRepository
+                .Setup(r => r.GetIconWithSourcesAndReviewsByIdAsync(icon.Id))
+                .ReturnsAsync(icon);
+
+            _mockUserManager
+                .Setup(u => u.FindByIdAsync(icon.UserId))
+                .ReturnsAsync(user);
+
+            _mockUserService
+                .Setup(s => s.GetRankImage(user.Rank))
+                .Returns("rank.png");
+
+            // Act
+            var result = await _iconService.GetIconByIdAsync(icon.Id);
+
+            // Assert
+            Assert.That(result, Is.Not.Null);
+            var sources = result!.Sources.Sources.ToList();
+            Assert.That(sources, Has.Count.EqualTo(1));
+            Assert.That(sources[0].Name, Is.EqualTo(expectedSource.Name));
+            Assert.That(sources[0].SourceUrl, Is.EqualTo(expectedSource.SourceUrl));
+            _mockRepository.Verify(r => r.GetIconWithSourcesAndReviewsByIdAsync(icon.Id), Times.Once);
+            _mockUserManager.Verify(u => u.FindByIdAsync(icon.UserId), Times.Once);
+        }
+
 
         // GetTop3IconsAsync
         [Test]
