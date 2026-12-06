@@ -288,11 +288,13 @@ FROM AspNetUsers
 
 <img width="2559" height="1353" alt="icon" src="https://github.com/user-attachments/assets/e8a083c8-9643-46bf-8122-06ab2a5b4c76" />
 
-## 🥸 Ревюта
 - Под описанието на иконата се намира бутон **източници**, който отваря падащо меню с линкове към статии в интернет относно иконата.
     - <img width="1472" height="734" alt="icon-sources" src="https://github.com/user-attachments/assets/d95b09f4-3c8c-40b6-ab4a-12c59aff6cf6" />
 - Само този, който е публикувал иконата, може да добавя източници. Добавянето се осъществява чрез натискане на бутона **добави**, който отваря модал.
     - <img width="1480" height="838" alt="create-source-icon" src="https://github.com/user-attachments/assets/02a97fc9-0f6f-4637-9652-2f509c87d115" />
+
+## 🥸 Ревюта
+
 - Под съдържанието има форма за добавяне на ревю към иконата. За създаването на ревю се попълва следното:
   - `Заглавие`
   - `Описание`
