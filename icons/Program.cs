@@ -53,7 +53,7 @@ namespace icons
             builder.Services.AddScoped<IMessageService, MessageService>();
             builder.Services.AddScoped<ISourceService, SourceService>();
 
-            builder.Services.AddSingleton<CloudinaryService>();
+            builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 
             builder.Services.AddControllersWithViews();
             builder.Services.AddRazorPages();
