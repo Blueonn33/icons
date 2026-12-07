@@ -36,12 +36,13 @@ git clone https://github.com/Blueonn33/icons.git
 
 ### 3. Настройване на приложението 🛠️
 
-Ще видиш ето тези 3 проекта:
+Ще видиш ето тези 4 проекта:
 - icons
 - icons.Core
 - icons.Data
+- icons.Tests
 
-<img width="437" height="135" alt="image" src="https://github.com/user-attachments/assets/0e9ee9c6-af77-4d41-a870-fe43c77d51c6" />
+<img width="329" height="156" alt="solution" src="https://github.com/user-attachments/assets/eb7181cc-2b64-4906-93b7-3f2b1ced257a" />
 
 За startup проект трябва да бъде зададен `icons`. За целта, натискаш десен бутон върху `Solution 'icons'`. От менюто избираш `Properties`. 
 Натискаш `Single startup project` и от списъка избираш `icons`. Запазваш промените с OK и всичко е ок.
