@@ -1,50 +1,83 @@
-# Testing Requirements
+# Изисквания за тестване
 
-## Functional Requirements Specification: `IconService`
+## Спецификация на функционалните изисквания: `CloudinaryService`
 
-### 1. Overview
-`IconService` manages core business logic for icon entities, including retrieval, creation, modification, deletion, sorting, pagination, and user gamification progression (`Elixir` and rank updates). Unit tests serve as executable specifications documenting the expected system behavior.
+### 1. Общ преглед
+`CloudinaryService` управлява конфигурацията и интеграцията с облачната платформа Cloudinary за качване на изображения. Unit тестовете служат като изпълними спецификации, които документират очакваното поведение на услугата при инициализация и обработка на заявки за качване.
 
 ---
 
-### 2. Functional Requirements
+### 2. Функционални изисквания
 
-#### FR-01: Retrieve Total Icons Count (`GetIconsCountAsync`)
-* **FR-01.1:** The system shall return the exact total number of icons stored in the repository when icons exist.
-* **FR-01.2:** The system shall return `0` when no icons exist in the repository.
+#### FR-01: Инициализация на услугата (`CloudinaryService` Constructor)
+- **FR-01.1:** При предоставяне на валидна конфигурация, системата трябва да извлече стойностите на `Cloudinary:CloudName`, `Cloudinary:ApiKey` и `Cloudinary:ApiSecret` точно по веднъж и да създаде валидна инстанция на услугата.
+- **FR-01.2:** Когато конфигурационният параметър `Cloudinary:CloudName` липсва (`null`), системата трябва да хвърли изключение от тип `ArgumentException` при опит за създаване на инстанция.
 
-#### FR-02: Delete an Icon (`DeleteIconAsync`)
-* **FR-02.1:** The system shall validate the icon identifier (`id`). If `id <= 0`, the system shall immediately return `false` without querying the repository.
-* **FR-02.2:** If `id > 0` but no matching icon is found in the repository, the system shall return `false` without invoking deletion or persistence operations.
-* **FR-02.3:** When a valid, existing icon is found, the system shall mark the entity for deletion, persist changes via `SaveAsync()`, and return `true`.
+#### FR-02: Качване на изображение (`UploadImageAsync`)
+- **FR-02.1:** Когато подаденият файл за качване е `null`, системата трябва да хвърли изключение от тип `NullReferenceException`.
+- **FR-02.2:** При подаване на валиден файл, но с невалидни (тестови) удостоверителни данни за достъп до Cloudinary, системата трябва да хвърли изключение от тип `NullReferenceException` при опита за комуникация с външната услуга.
 
-#### FR-03: Update an Icon (`UpdateIconAsync`)
-* **FR-03.1:** The system shall validate the icon identifier (`id`). If `id <= 0`, the system shall immediately return `false` without querying or updating the repository.
-* **FR-03.2:** If `id > 0` but the icon does not exist in the repository, the system shall return `false` without modifying or saving data.
-* **FR-03.3:** When a valid, existing icon is found, the system shall update its `Title`, `Description`, and `ImageUrl` from the input model, persist changes via `SaveAsync()`, and return `true`.
+---
 
-#### FR-04: Add a New Icon & User Progression (`AddIconAsync`)
-* **FR-04.1:** Before creating an icon, the system shall verify that the author (`UserId`) exists via `UserManager`. If the user does not exist, the system shall throw a `KeyNotFoundException` with the message `"Потребителят не е открит"` and abort repository persistence and rank updates.
-* **FR-04.2:** When the author exists, the system shall add the new icon to the repository, increase the user's `Elixir` balance by `20` points, trigger rank recalculation via `UpdateRankAsync`, and persist all changes.
+## Спецификация на функционалните изисквания: `EmailSender`
 
-#### FR-05: Retrieve Icon Details (`GetIconByIdAsync`)
-* **FR-05.1:** If the requested icon identifier is `<= 0`, the system shall return `null` without querying the repository or `UserManager`.
-* **FR-05.2:** If no icon matches the given identifier in the repository, the system shall return `null` without querying `UserManager`.
-* **FR-05.3:** If the icon exists but its associated creator (`UserId`) cannot be found in `UserManager`, the system shall return `null`.
-* **FR-05.4:** When both the icon and its creator exist, the system shall map icon metadata, creator details (including rank image), reviews, and sources into `IconDetailsViewModel`.
-* **FR-05.5:** If the icon has no reviews, the system shall calculate `AverageRating` as `0` and return an empty reviews collection.
-* **FR-05.6:** If the icon has reviews, the system shall compute `AverageRating` based on the review ratings and include the mapped reviews in the response.
+### 1. Общ преглед
+`EmailSender` отговаря за обработката и изпращането на имейл известия в системата. Unit тестовете документират очакваното поведение при извикване на асинхронната операция за изпращане на съобщения.
 
-#### FR-06: Retrieve Top 3 Icons (`GetTop3IconsAsync`)
-* **FR-06.1:** When the repository returns no icons, the system shall return a non-null `Top3IconsViewModel` containing an empty `Top3Icons` collection.
-* **FR-06.2:** When icons are returned by the repository, the system shall map their core metadata (`Id`, `Title`, `ImageUrl`) and author details (`UserId`, `Username`, `UserProfilePictureUrl`) into `Top3IconsViewModel`.
+---
 
-#### FR-07: Retrieve All Icons by User (`GetAllIconsByUserIdAsync`)
-* **FR-07.1:** The system shall verify the existence of the user by `userId`. If the user does not exist, the system shall throw a `KeyNotFoundException` with the message `"Потребителят не е открит"` without querying the icon repository.
-* **FR-07.2:** When the user exists but has created no icons, the system shall return an empty collection.
-* **FR-07.3:** When the user exists and has created icons, the system shall return a mapped collection of `IconUserProfileViewModel` items containing each icon's `Id`, `Title`, `ImageUrl`, and `UserId`.
+### 2. Функционални изисквания
 
-#### FR-08: Retrieve Sorted, Filtered, and Paginated Icons (`GetAllIconsSortedAsync`)
-* **FR-08.1:** When no icons match the query, the system shall return an `IconsAllViewModel` with an empty `GetAllIcons` paginated list while preserving the requested `Sort` and `SearchTerm` values.
-* **FR-08.2:** When `searchTerm` is omitted (`null`), the system shall retrieve all sorted icons from the repository, paginate them according to `pageIndex` and `pageSize`, and set `SearchTerm` to `null` in the returned model.
-* **FR-08.3:** When a `searchTerm` is provided, the system shall forward both `sort` and `searchTerm` to the repository query, paginate the matching results, and preserve `SearchTerm` in the returned `IconsAllViewModel`.
+#### FR-01: Изпращане на имейл (`SendEmailAsync`)
+- **FR-01.1:** При извикване с получател, тема и съдържание, системата трябва да изведе очакваното съобщение в стандартния конзолен изход във формат `"Email to {email}: {subject}"` и да върне успешно завършена задача (`Task`).
+
+---
+
+## Спецификация на функционалните изисквания: `IconService`
+
+### 1. Общ преглед
+`IconService` управлява основната бизнес логика за иконите в системата, включително извличане, създаване, редактиране, изтриване, сортиране, страниране, работа с ревюта и източници, както и геймификация на потребителите (натрупване на `Elixir` и обновяване на ранг). Unit тестовете служат като изпълними спецификации, документиращи очакваното поведение на системата.
+
+---
+
+### 2. Функционални изисквания
+
+#### FR-01: Извличане на общия брой икони (`GetIconsCountAsync`)
+- **FR-01.1:** Системата трябва да върне точния общ брой икони, съхранени в хранилището, когато съществуват записи.
+- **FR-01.2:** Системата трябва да върне `0`, когато в хранилището няма налични икони.
+
+#### FR-02: Изтриване на икона (`DeleteIconAsync`)
+- **FR-02.1:** Системата трябва да валидира идентификатора на иконата (`id`). Ако стойността е по-малка или равна на `0` (`id <= 0`), системата трябва незабавно да върне `false`, без да прави заявка към хранилището.
+- **FR-02.2:** Ако идентификаторът е валиден (`id > 0`), но в хранилището не бъде открита съответстваща икона, системата трябва да върне `false`, без да извиква операции по изтриване или запис.
+- **FR-02.3:** Когато бъде открита валидна, съществуваща икона, системата трябва да я маркира за изтриване, да запази промените чрез `SaveAsync()` и да върне `true`.
+
+#### FR-03: Актуализиране на икона (`UpdateIconAsync`)
+- **FR-03.1:** Системата трябва да валидира идентификатора на иконата (`id`). Ако стойността е по-малка или равна на `0` (`id <= 0`), системата трябва незабавно да върне `false`, без да прави заявка или промяна в хранилището.
+- **FR-03.2:** Ако идентификаторът е валиден (`id > 0`), но иконата не съществува в хранилището, системата трябва да върне `false`, без да модифицира или запазва данни.
+- **FR-03.3:** Когато бъде открита валидна, съществуваща икона, системата трябва да актуализира нейните `Title`, `Description` и `ImageUrl` от входния модел, да запази промените чрез `SaveAsync()` и да върне `true`.
+
+#### FR-04: Добавяне на нова икона и прогрес на потребителя (`AddIconAsync`)
+- **FR-04.1:** Преди създаване на икона, системата трябва да провери дали авторът (`UserId`) съществува чрез `UserManager`. Ако потребителят не съществува, системата трябва да хвърли изключение `KeyNotFoundException` със съобщение `"Потребителят не е открит"` и да прекрати записа в хранилището и обновяването на ранга.
+- **FR-04.2:** Когато авторът съществува, системата трябва да добави новата икона в хранилището, да увеличи баланса от `Elixir` на потребителя с `20` точки, да задейства преизчисляване на ранга чрез `UpdateRankAsync` и да запази всички промени.
+
+#### FR-05: Извличане на детайли за икона (`GetIconByIdAsync`)
+- **FR-05.1:** Ако заявеният идентификатор на икона е по-малък или равен на `0` (`id <= 0`), системата трябва да върне `null`, без да прави заявки към хранилището или `UserManager`.
+- **FR-05.2:** Ако в хранилището не съществува икона със зададения идентификатор, системата трябва да върне `null`, без да прави заявка към `UserManager`.
+- **FR-05.3:** Ако иконата съществува, но нейният автор (`UserId`) не може да бъде намерен в `UserManager`, системата трябва да върне `null`.
+- **FR-05.4:** Когато иконата и нейният автор съществуват, но иконата няма ревюта, системата трябва да изчисли `AverageRating` като `0` и да върне празна колекция от ревюта в `IconDetailsViewModel`.
+- **FR-05.5:** Когато иконата има ревюта, системата трябва да изчисли `AverageRating` въз основа на оценките от ревютата и да включи мапнатите ревюта в отговора.
+- **FR-05.6:** Когато иконата има асоциирани източници (`Sources`), системата трябва коректно да мапне техните данни (`Name`, `SourceUrl`) в колекцията от източници на `IconDetailsViewModel`.
+
+#### FR-06: Извличане на топ 3 икони (`GetTop3IconsAsync`)
+- **FR-06.1:** Когато хранилището не върне нито една икона, системата трябва да върне ненулев `Top3IconsViewModel`, съдържащ празна колекция `Top3Icons`.
+- **FR-06.2:** Когато хранилището върне икони, системата трябва да мапне техните основни метаданни (`Id`, `Title`, `ImageUrl`) и данните за автора (`UserId`, `Username`, `UserProfilePictureUrl`) в `Top3IconsViewModel`.
+
+#### FR-07: Извличане на всички икони на потребител (`GetAllIconsByUserIdAsync`)
+- **FR-07.1:** Системата трябва да провери съществуването на потребителя по `userId`. Ако потребителят не съществува, системата трябва да хвърли `KeyNotFoundException` със съобщение `"Потребителят не е открит"`, без да прави заявка към хранилището за икони.
+- **FR-07.2:** Когато потребителят съществува, но няма създадени икони, системата трябва да върне празна колекция.
+- **FR-07.3:** Когато потребителят съществува и има създадени икони, системата трябва да върне мапната колекция от обекти `IconUserProfileViewModel`, съдържащи `Id`, `Title`, `ImageUrl` и `UserId` за всяка икона.
+
+#### FR-08: Извличане на сортирани, филтрирани и странирани икони (`GetAllIconsSortedAsync`)
+- **FR-08.1:** Когато няма икони, отговарящи на заявката, системата трябва да върне `IconsAllViewModel` с празен страниран списък `GetAllIcons`, като запази подадените стойности за `Sort` и `SearchTerm`.
+- **FR-08.2:** Когато параметърът `searchTerm` не е подаден (`null`), системата трябва да извлече всички сортирани икони от хранилището, да ги странира според `pageIndex` и `pageSize` и да зададе `SearchTerm` на `null` в върнатия модел.
+- **FR-08.3:** Когато е подаден параметър `searchTerm`, системата трябва да предаде едновременно `sort` и `searchTerm` към заявката на хранилището, да странира съвпадащите резултати и да запази `SearchTerm` в върнатия `IconsAllViewModel`.
