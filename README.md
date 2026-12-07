@@ -67,9 +67,9 @@ git clone https://github.com/Blueonn33/icons.git
 
 #### Connection string
 
-`appsettings.json` служи за задаване на `Connection string`, който се използва за връзка със сървъра, в който ще се съхраняват данните. Във файла `appsettings.json` фигурира файла `appsettings.Development.json`.
+`appsettings.json` служи за задаване на `Connection string`, който се използва за връзка със сървъра, в който ще се съхраняват данните. Във файла `appsettings.json` фигурира файла `appsettings.Development.json`. Отвори `appsettings.Development.json`.
 
-Това е стойността, която се подава на `SqlServerDev`:
+В него трябва да бъде попълнен `SqlServerDev` и това е стойността, която му се подава:
 
 ```
 Server=YOUR_SERVER_NAME;Database=icons;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
