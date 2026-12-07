@@ -6,6 +6,7 @@ using icons.Data;
 using icons.Data.Common;
 using icons.Data.Models;
 using icons.Data.Seed;
+using icons.Hubs;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
@@ -60,6 +61,8 @@ namespace icons
 
             builder.Services.AddAutoMapper(cfg => { }, typeof(IconProfile));
 
+            builder.Services.AddSignalR();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -90,7 +93,10 @@ namespace icons
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
+            app.MapHub<ChatHub>("/chatHub");
+
             app.UseStatusCodePagesWithRedirects("/Users/NoContentToShow");
 
             app.MapStaticAssets();
