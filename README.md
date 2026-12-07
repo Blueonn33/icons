@@ -47,7 +47,7 @@ git clone https://github.com/Blueonn33/icons.git
 За startup проект трябва да бъде зададен `icons`. За целта, натискаш десен бутон върху `Solution 'icons'`. От менюто избираш `Properties`. 
 Натискаш `Single startup project` и от списъка избираш `icons`. Запазваш промените с OK и всичко е ок.
 
-<img width="437" height="auto" alt="image" src="https://github.com/user-attachments/assets/bd2c3595-4143-480c-928a-75aa8f7ee4b9" />
+<img width="815" height="562" alt="startup-project" src="https://github.com/user-attachments/assets/478290c4-7805-485c-a166-962bbe51053f" />
 
 Ако всичко е минало успешно, разгъни `icons`. В него ще намериш `appsettings.json` файл, който ще отвориш.
 
