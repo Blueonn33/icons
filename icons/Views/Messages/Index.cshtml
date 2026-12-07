@@ -17,7 +17,9 @@
     </div>
 
     <div class="messages-content">
-        <div class="messages-messages">
+        <div class="messages-messages"
+             data-current-user-id="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value"
+             data-receiver-id="@Model.ReceiverId">
             @foreach (var message in Model.Messages)
             {
                 if (message is MessageSenderViewModel)
@@ -37,4 +39,6 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/signalRMessages.js"></script>
 }
