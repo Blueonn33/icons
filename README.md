@@ -77,6 +77,28 @@ Server=YOUR_SERVER_NAME;Database=icons;Trusted_Connection=True;TrustServerCertif
 
 Като на `Server` задаваш името на сървъра, който използваш. Представеният Connection string се използва за работа с Microsoft SQL Server. Ако използваш различна база данни, може да намериш правилния Connection string **[тук](https://www.connectionstrings.com/).**
 
+Друят важен файл е `Program.cs`, който също се намира в проекта `icons`. В `Program.cs` се указва кой Connection string да бъде използван. По подразбиране е зададено това:
+
+```
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string was not found.");
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+{
+    options.UseSqlServer(connectionString);
+});
+```
+
+Но вместо `DefaultConnection` може да бъде използвано `SqlServerDev`:
+
+```
+var connectionString = builder.Configuration.GetConnectionString("SqlServerDev") ?? throw new InvalidOperationException("Connection string was not found.");
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+{
+    options.UseSqlServer(connectionString);
+});
+```
+
 ---
 
 #### Работа с различна база данни
