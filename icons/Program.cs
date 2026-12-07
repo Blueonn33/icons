@@ -9,6 +9,7 @@ using icons.Data.Seed;
 using icons.Hubs;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace icons
@@ -56,7 +57,11 @@ namespace icons
 
             builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+
             builder.Services.AddRazorPages();
 
             builder.Services.AddAutoMapper(cfg => { }, typeof(IconProfile));
