@@ -6,7 +6,7 @@
 
 ### Изгледай видеото
 
-[![icons](https://www.youtube.com/watch?v=ivdjbNd5pKE)]
+[![icons](https://img.youtube.com/vi/ivdjbNd5pKE/maxresdefault.jpg)](https://www.youtube.com/watch?v=ivdjbNd5pKE)
 
 ---
 
