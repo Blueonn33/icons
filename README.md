@@ -205,7 +205,7 @@ FROM AspNetUsers
 
 <img width="1463" height="768" alt="sql-relational-diagram" src="https://github.com/user-attachments/assets/5e4e1eff-e560-40e4-9eb4-888591cbd302" />
 <img width="3116" height="2250" alt="figma-relational-diagram" src="https://github.com/user-attachments/assets/146d0761-51cf-422e-bbd6-be04dc467db3" />
-<img width="8932" height="7167" alt="diagram" src="https://github.com/user-attachments/assets/e5ae505d-1a30-468c-8387-f96bb7ac2e27" />
+<img width="9395" height="6068" alt="diagram" src="https://github.com/user-attachments/assets/9e49101d-cf7f-49c9-904a-dd3a7db81dab" />
 
 ---
 
@@ -436,6 +436,7 @@ FROM AspNetUsers
 - Microsoft SQL Server Management Studio
 - Azure
 - Cloudinary
+- SignalR
 - GitHub
 - GitHub Desktop
 - GitGuardian
