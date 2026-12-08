@@ -6,7 +6,11 @@
 
 ### Изгледай видеото
 
-[![icons](https://img.youtube.com/vi/ivdjbNd5pKE/maxresdefault.jpg)](https://www.youtube.com/watch?v=ivdjbNd5pKE)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=ivdjbNd5pKE" target="_blank">
+    <img src="https://img.youtube.com/vi/ivdjbNd5pKE/maxresdefault.jpg" alt="icons демо видео" width="640" />
+  </a>
+</p>
 
 ---
 
