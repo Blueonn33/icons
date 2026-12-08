@@ -434,7 +434,7 @@ FROM AspNetUsers
 - Flaticon
 - Colorffy
 - Microsoft SQL Server Management Studio
-- Azure
+- MonsterASP.NET
 - Cloudinary
 - SignalR
 - GitHub
@@ -442,6 +442,7 @@ FROM AspNetUsers
 - GitGuardian
 - GitDiagram
 - Copilot
+- Gemini
 
 ## ASP.NET Fundamentals - забележки
 
