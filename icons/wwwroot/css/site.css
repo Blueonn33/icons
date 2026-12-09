@@ -91,3 +91,10 @@ body {
 .body-white {
     background-color: white;
 }
+
+.video-frame {
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
