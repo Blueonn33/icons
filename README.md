@@ -477,3 +477,25 @@ README е подробен, но е объркващ за connection string-а. 
 
 ### Бонус (+5): 
 Реална допълнителна функционалност: ASP.NET Identity с роли (Admin/Moderator), качване на изображения в Cloudinary, система от рангове и еликсир, повишаване и понижаване на потребители, сортиране на икони и ревюта, среден рейтинг, топ 3 икони, 2FA и страница за неоторизиран достъп.
+
+## ASP.NET Advanced - забележки
+
+### Functionality [28/30]
+Пълен CRUD за икони/ревюта, търсене, сортиране, pagination, роли, seeding и SignalR чат. Малки пропуски: част от действията (напр. DeleteReview/UpdateReview) нямат ясна проверка за собственост в сървиса, а ReviewService.DeleteReviewAsync/UpdateReviewAsync не обработват липсващ запис.
+
+### Controllers / Views / Entities [15/15]
+
+### Security and Validation [6/10]
+Не е открит UseExceptionHandler/UseStatusCodePages – липсват custom 404 и 500 страници (има само Error.cshtml). Само 1 [Authorize] в инвентаризацията; няма глобален AutoValidateAntiforgeryToken (токенът идва само от tag helper-ите). Проверката на собственост при редакция/триене на ревюта/икони разчита основно на UI. Валидацията (DataAnnotations, ModelState, client-side) е налична.
+
+### Architecture / Code Quality / SOLID [8/10]
+Добро разделяне на слоеве, репозитории, сървиси с интерфейси. Минуси: ръчно дублиран mapping код в сървисите, закоментиран код, сървисите зависят пряко от UserManager/EF (PaginatedList в ViewModels с EF зависимост), няколко контролера с UserManager и логика за mapping в контролера (MessagesController).
+
+### Unit Tests [10/10]
+
+### GitHub History [20/20]
+
+### GitHub Documentation [5/5]
+
+### Бонус (+6): 
+SignalR чат за съобщения, качване на изображения в Cloudinary, система от рангове/еликсир с роля Moderator, демонстрационно видео в README (YouTube), MonsterASP.NET хостинг споменат.
